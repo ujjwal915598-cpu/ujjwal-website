@@ -406,16 +406,22 @@ def contact():
             }
 
             .social a {
-                display: block;
-                margin: 10px 0;
-                padding: 13px;
-                background: #334155;
-                color: white;
-                text-decoration: none;
-                border-radius: 10px;
-                font-weight: bold;
-            }
+    display: block;
+    margin: 12px 0;
+    padding: 15px;
+    background: #334155;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 17px;
+    transition: 0.3s;
+}
 
+.social a:hover {
+    transform: translateY(-3px);
+    background: #475569;
+}
             .home {
                 display: inline-block;
                 margin-top: 20px;
