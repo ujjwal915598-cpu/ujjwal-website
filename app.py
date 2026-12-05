@@ -3,6 +3,10 @@ from flask import Flask, request
 app = Flask(__name__)
 
 
+# =========================
+# HOME PAGE
+# =========================
+
 @app.route("/")
 def home():
     return """
@@ -38,12 +42,12 @@ def home():
             }
 
             .hero {
-                padding: 50px 20px;
+                padding: 45px 15px;
             }
 
             .profile-card {
-                max-width: 850px;
-                margin: 30px auto;
+                max-width: 900px;
+                margin: 25px auto;
                 padding: 30px 20px;
                 background: #1e293b;
                 border-radius: 25px;
@@ -60,16 +64,11 @@ def home():
 
             h1 {
                 font-size: clamp(32px, 8vw, 48px);
-                margin-bottom: 10px;
-            }
-
-            h2 {
-                margin: 20px 0 8px;
             }
 
             .intro {
                 color: #60a5fa;
-                font-size: 18px;
+                font-size: 19px;
             }
 
             .description {
@@ -80,7 +79,7 @@ def home():
             .button {
                 display: inline-block;
                 margin-top: 20px;
-                padding: 14px 28px;
+                padding: 13px 25px;
                 background: white;
                 color: #111827;
                 text-decoration: none;
@@ -89,18 +88,18 @@ def home():
             }
 
             .projects {
-                margin-top: 45px;
+                margin-top: 50px;
             }
 
             .projects-title {
                 font-size: 30px;
-                margin-bottom: 25px;
             }
 
             .project-grid {
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
                 gap: 18px;
+                margin-top: 25px;
             }
 
             .project-card {
@@ -108,64 +107,44 @@ def home():
                 padding: 22px;
                 border-radius: 18px;
                 text-align: left;
-                transition: 0.3s;
                 border: 1px solid #475569;
+                transition: 0.3s;
             }
 
             .project-card:hover {
                 transform: translateY(-8px);
-                box-shadow: 0 12px 25px rgba(0,0,0,0.3);
                 background: #3f4d63;
+                box-shadow: 0 12px 25px rgba(0,0,0,0.3);
             }
 
             .project-card h3 {
                 margin-top: 0;
-                font-size: 20px;
             }
 
             .project-card p {
                 color: #d1d5db;
                 line-height: 1.5;
-                min-height: 70px;
+                min-height: 65px;
             }
 
             .project-button {
                 display: inline-block;
-                margin-top: 10px;
-                padding: 10px 16px;
+                padding: 10px 15px;
                 background: white;
                 color: #111827;
                 text-decoration: none;
                 border-radius: 8px;
                 font-weight: bold;
-                font-size: 14px;
-            }
-
-            .project-button:hover {
-                background: #e5e7eb;
             }
 
             @media (max-width: 700px) {
-
-                nav a {
-                    font-size: 15px;
-                    margin: 0 6px;
-                }
-
-                .hero {
-                    padding: 35px 15px;
-                }
-
-                .profile-card {
-                    padding: 25px 15px;
-                }
-
                 .project-grid {
                     grid-template-columns: 1fr;
                 }
 
-                .projects-title {
-                    font-size: 26px;
+                nav a {
+                    font-size: 15px;
+                    margin: 0 6px;
                 }
             }
         </style>
@@ -203,6 +182,8 @@ def home():
                 </a>
 
 
+                <!-- PROJECTS -->
+
                 <div class="projects">
 
                     <h2 class="projects-title">
@@ -211,37 +192,51 @@ def home():
 
                     <div class="project-grid">
 
+
+                        <!-- CALCULATOR -->
+
                         <div class="project-card">
 
                             <h3>🐍 Python Calculator</h3>
 
                             <p>
-                                A simple calculator project made
-                                while learning Python programming.
+                                A simple calculator made using
+                                Python. It performs addition,
+                                subtraction, multiplication and division.
                             </p>
 
-                            <a class="project-button" href="#">
+                            <a
+                                class="project-button"
+                                href="/calculator"
+                            >
                                 View Project →
                             </a>
 
                         </div>
 
+
+                        <!-- GAME -->
 
                         <div class="project-card">
 
                             <h3>🎮 Python Game</h3>
 
                             <p>
-                                A basic game created using Python
-                                while learning game development.
+                                A Python game project created while
+                                learning game development.
                             </p>
 
-                            <a class="project-button" href="#">
+                            <a
+                                class="project-button"
+                                href="/game"
+                            >
                                 View Project →
                             </a>
 
                         </div>
 
+
+                        <!-- WEBSITE -->
 
                         <div class="project-card">
 
@@ -252,7 +247,10 @@ def home():
                                 Python, Flask, HTML and CSS.
                             </p>
 
-                            <a class="project-button" href="#">
+                            <a
+                                class="project-button"
+                                href="/"
+                            >
                                 View Project →
                             </a>
 
@@ -271,14 +269,325 @@ def home():
     """
 
 
-@app.route("/about")
-def about():
+# =========================
+# WORKING CALCULATOR
+# =========================
+
+@app.route("/calculator", methods=["GET", "POST"])
+def calculator():
+
+    result = ""
+
+    if request.method == "POST":
+
+        num1 = float(request.form["num1"])
+        num2 = float(request.form["num2"])
+
+        addition = num1 + num2
+        subtraction = num1 - num2
+        multiplication = num1 * num2
+
+        if num2 == 0:
+            division = "Cannot divide by zero"
+        else:
+            division = num1 / num2
+
+        result = f"""
+        <div class="result">
+
+            <h2>Results 📊</h2>
+
+            <p>
+                Addition: <b>{addition}</b>
+            </p>
+
+            <p>
+                Subtraction: <b>{subtraction}</b>
+            </p>
+
+            <p>
+                Multiplication: <b>{multiplication}</b>
+            </p>
+
+            <p>
+                Division: <b>{division}</b>
+            </p>
+
+        </div>
+        """
+
+
+    return f"""
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+
+        <title>Python Calculator - Ujjwal</title>
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
+
+        <style>
+
+            * {{
+                box-sizing: border-box;
+            }}
+
+            body {{
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #111827;
+                color: white;
+                text-align: center;
+            }}
+
+            nav {{
+                background: #1f2937;
+                padding: 18px 10px;
+            }}
+
+            nav a {{
+                color: white;
+                text-decoration: none;
+                margin: 0 10px;
+            }}
+
+            .calculator {{
+                max-width: 500px;
+                margin: 50px auto;
+                padding: 30px 25px;
+                background: #1e293b;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }}
+
+            h1 {{
+                font-size: 34px;
+            }}
+
+            .subtitle {{
+                color: #60a5fa;
+                margin-bottom: 25px;
+            }}
+
+            input {{
+                width: 100%;
+                padding: 14px;
+                margin: 8px 0;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+            }}
+
+            button {{
+                width: 100%;
+                padding: 14px;
+                margin-top: 15px;
+                border: none;
+                border-radius: 10px;
+                background: white;
+                color: #111827;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }}
+
+            button:hover {{
+                background: #e5e7eb;
+            }}
+
+            .result {{
+                margin-top: 25px;
+                padding: 20px;
+                background: #334155;
+                border-radius: 15px;
+                text-align: left;
+            }}
+
+            .result h2 {{
+                text-align: center;
+            }}
+
+            .result p {{
+                font-size: 17px;
+                margin: 12px 0;
+            }}
+
+            .back {{
+                display: inline-block;
+                margin-top: 20px;
+                color: white;
+                text-decoration: none;
+            }}
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+
+        <div class="calculator">
+
+            <h1>🐍 Python Calculator</h1>
+
+            <div class="subtitle">
+                My First Python Project
+            </div>
+
+            <form method="POST">
+
+                <input
+                    type="number"
+                    step="any"
+                    name="num1"
+                    placeholder="Enter first number"
+                    required
+                >
+
+                <input
+                    type="number"
+                    step="any"
+                    name="num2"
+                    placeholder="Enter second number"
+                    required
+                >
+
+                <button type="submit">
+                    Calculate 🚀
+                </button>
+
+            </form>
+
+            {result}
+
+            <a class="back" href="/">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </body>
+
+    </html>
+    """
+
+
+# =========================
+# GAME PAGE
+# =========================
+
+@app.route("/game")
+def game():
+
     return """
     <!DOCTYPE html>
     <html>
+
     <head>
+
+        <title>Python Game - Ujjwal</title>
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
+
+        <style>
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #111827;
+                color: white;
+                text-align: center;
+            }
+
+            .box {
+                max-width: 600px;
+                margin: 80px auto;
+                padding: 35px 25px;
+                background: #1e293b;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            p {
+                color: #d1d5db;
+                line-height: 1.6;
+            }
+
+            .back {
+                display: inline-block;
+                margin-top: 20px;
+                padding: 12px 22px;
+                background: white;
+                color: #111827;
+                text-decoration: none;
+                border-radius: 10px;
+                font-weight: bold;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="box">
+
+            <h1>🎮 Python Game</h1>
+
+            <p>
+                This is my Python game project.
+            </p>
+
+            <p>
+                I am learning game development step by step.
+            </p>
+
+            <a class="back" href="/">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </body>
+
+    </html>
+    """
+
+
+# =========================
+# ABOUT PAGE
+# =========================
+
+@app.route("/about")
+def about():
+
+    return """
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+
         <title>About Me - Ujjwal</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
 
         <style>
 
@@ -303,7 +612,6 @@ def about():
                 color: white;
                 text-decoration: none;
                 margin: 0 10px;
-                font-size: 17px;
             }
 
             .about {
@@ -313,11 +621,10 @@ def about():
                 text-align: center;
                 background: #1e293b;
                 border-radius: 20px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             }
 
             h1 {
-                font-size: clamp(32px, 8vw, 45px);
+                font-size: 42px;
             }
 
             .subtitle {
@@ -329,10 +636,6 @@ def about():
                 font-size: 18px;
                 line-height: 1.7;
                 color: #d1d5db;
-            }
-
-            .skills {
-                margin-top: 30px;
             }
 
             .skill {
@@ -354,25 +657,8 @@ def about():
                 font-weight: bold;
             }
 
-            @media (max-width: 600px) {
-
-                nav a {
-                    font-size: 15px;
-                    margin: 0 6px;
-                }
-
-                .about {
-                    margin: 30px 15px;
-                    padding: 30px 18px;
-                }
-
-                p {
-                    font-size: 16px;
-                }
-
-            }
-
         </style>
+
     </head>
 
     <body>
@@ -402,7 +688,7 @@ def about():
                 and improving my coding skills step by step.
             </p>
 
-            <div class="skills">
+            <div>
 
                 <span class="skill">🐍 Python</span>
                 <span class="skill">🌐 Web Development</span>
@@ -418,9 +704,14 @@ def about():
         </div>
 
     </body>
+
     </html>
     """
 
+
+# =========================
+# CONTACT PAGE
+# =========================
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
@@ -434,10 +725,14 @@ def contact():
         <html>
 
         <head>
+
             <title>Message Sent</title>
 
-            <meta name="viewport"
-                  content="width=device-width, initial-scale=1.0">
+            <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1.0"
+            >
+
         </head>
 
         <body style="
@@ -453,7 +748,9 @@ def contact():
 
             <p>Thank you, {name}!</p>
 
-            <p>Your message has been received.</p>
+            <p>
+                Your message has been received.
+            </p>
 
             <a href="/" style="color:white;">
                 ← Back to Home
@@ -464,6 +761,7 @@ def contact():
         </html>
         """
 
+
     return """
     <!DOCTYPE html>
     <html>
@@ -472,8 +770,10 @@ def contact():
 
         <title>Contact - Ujjwal</title>
 
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1.0">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
 
         <style>
 
@@ -510,18 +810,17 @@ def contact():
 
             h1 {
                 font-size: 36px;
+                text-align: center;
             }
 
             input,
             textarea {
-
                 width: 100%;
                 padding: 14px;
                 margin: 8px 0;
                 border: none;
                 border-radius: 10px;
                 font-size: 16px;
-
             }
 
             textarea {
@@ -530,7 +829,6 @@ def contact():
             }
 
             button {
-
                 width: 100%;
                 padding: 14px;
                 margin-top: 10px;
@@ -541,7 +839,6 @@ def contact():
                 font-size: 16px;
                 font-weight: bold;
                 cursor: pointer;
-
             }
 
             .social {
@@ -549,60 +846,33 @@ def contact():
             }
 
             .social a {
-
                 display: block;
                 margin: 12px 0;
                 padding: 15px;
-                background: #334155;
                 color: white;
                 text-decoration: none;
                 border-radius: 12px;
                 font-weight: bold;
-                font-size: 17px;
-                transition: 0.3s;
-
             }
 
-            .social a:hover {
-
-                transform: translateY(-3px);
-                background: #475569;
-
+            .email {
+                background: #2563eb;
             }
 
-            .social a.instagram {
-
+            .instagram {
                 background: linear-gradient(
                     45deg,
                     #f58529,
                     #dd2a7b,
                     #8134af
                 );
-
-            }
-
-            .social a.email {
-                background: #2563eb;
             }
 
             .home {
-
-                display: inline-block;
+                display: block;
                 margin-top: 20px;
+                text-align: center;
                 color: white;
-
-            }
-
-            @media (max-width: 600px) {
-
-                .contact {
-                    margin: 30px 15px;
-                }
-
-                h1 {
-                    font-size: 32px;
-                }
-
             }
 
         </style>
@@ -612,18 +882,14 @@ def contact():
     <body>
 
         <nav>
-
             <a href="/">Home</a>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
-
         </nav>
-
 
         <div class="contact">
 
             <h1>Contact Me 📩</h1>
-
 
             <form method="POST">
 
@@ -653,7 +919,6 @@ def contact():
 
             </form>
 
-
             <div class="social">
 
                 <a
@@ -673,7 +938,6 @@ def contact():
 
             </div>
 
-
             <a class="home" href="/">
                 ← Back to Home
             </a>
@@ -681,9 +945,14 @@ def contact():
         </div>
 
     </body>
+
     </html>
     """
 
+
+# =========================
+# RUN APP
+# =========================
 
 if __name__ == "__main__":
     app.run(debug=True)
