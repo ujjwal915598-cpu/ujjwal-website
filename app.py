@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
@@ -6,11 +6,17 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     return """
+    <!DOCTYPE html>
     <html>
     <head>
         <title>Ujjwal's Website</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <style>
+            * {
+                box-sizing: border-box;
+            }
+
             body {
                 margin: 0;
                 font-family: Arial, sans-serif;
@@ -21,45 +27,80 @@ def home():
 
             nav {
                 background: #1f2937;
-                padding: 20px;
+                padding: 18px 10px;
             }
 
             nav a {
                 color: white;
                 text-decoration: none;
-                margin: 20px;
-                font-size: 18px;
+                margin: 0 10px;
+                font-size: 17px;
             }
 
             .hero {
-                padding: 80px 20px;
+                padding: 50px 20px;
             }
 
-            h1 {
-                font-size: 50px;
-            }
-
-            p {
-                font-size: 20px;
+            .profile-card {
+                max-width: 420px;
+                margin: 30px auto;
+                padding: 30px 20px;
+                background: #1e293b;
+                border-radius: 25px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.35);
             }
 
             .profile {
-                width: 250px;
-                height: 250px;
+                width: 180px;
+                height: 180px;
                 object-fit: cover;
-                border-radius: 20px;
-                margin: 20px;
+                border-radius: 50%;
+                border: 5px solid white;
+            }
+
+            h1 {
+                font-size: clamp(32px, 8vw, 48px);
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                margin: 20px 0 8px;
+            }
+
+            .intro {
+                color: #60a5fa;
+                font-size: 18px;
+            }
+
+            .description {
+                color: #d1d5db;
+                line-height: 1.6;
             }
 
             .button {
                 display: inline-block;
                 margin-top: 20px;
-                padding: 15px 30px;
+                padding: 14px 28px;
                 background: white;
                 color: #111827;
                 text-decoration: none;
                 border-radius: 10px;
                 font-weight: bold;
+            }
+
+            @media (max-width: 600px) {
+                nav a {
+                    font-size: 15px;
+                    margin: 0 6px;
+                }
+
+                .hero {
+                    padding: 35px 15px;
+                }
+
+                .profile-card {
+                    padding: 25px 15px;
+                }
             }
         </style>
     </head>
@@ -73,13 +114,30 @@ def home():
         </nav>
 
         <div class="hero">
+
             <h1>Welcome to Ujjwal's Website 🚀</h1>
 
-            <img src="/static/photo.jpeg" class="profile">
+            <div class="profile-card">
 
-            <p>I am learning Python Web Development.</p>
+                <img src="/static/photo.jpeg" class="profile">
 
-            <a class="button" href="/about">Know More</a>
+                <h2>Hi, I'm Ujjwal 👋</h2>
+
+                <div class="intro">
+                    Python Learner & Web Developer
+                </div>
+
+                <p class="description">
+                    I am learning Python programming and
+                    building my own websites and projects.
+                </p>
+
+                <a class="button" href="/about">
+                    Know More
+                </a>
+
+            </div>
+
         </div>
 
     </body>
@@ -90,11 +148,17 @@ def home():
 @app.route("/about")
 def about():
     return """
+    <!DOCTYPE html>
     <html>
     <head>
         <title>About Me - Ujjwal</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <style>
+            * {
+                box-sizing: border-box;
+            }
+
             body {
                 margin: 0;
                 font-family: Arial, sans-serif;
@@ -104,21 +168,21 @@ def about():
 
             nav {
                 background: #1e293b;
-                padding: 20px;
+                padding: 18px 10px;
                 text-align: center;
             }
 
             nav a {
                 color: white;
                 text-decoration: none;
-                margin: 20px;
-                font-size: 18px;
+                margin: 0 10px;
+                font-size: 17px;
             }
 
             .about {
                 max-width: 800px;
-                margin: 70px auto;
-                padding: 40px;
+                margin: 50px auto;
+                padding: 35px 25px;
                 text-align: center;
                 background: #1e293b;
                 border-radius: 20px;
@@ -126,13 +190,12 @@ def about():
             }
 
             h1 {
-                font-size: 45px;
-                margin-bottom: 10px;
+                font-size: clamp(32px, 8vw, 45px);
             }
 
             .subtitle {
                 color: #60a5fa;
-                font-size: 22px;
+                font-size: 21px;
             }
 
             p {
@@ -148,8 +211,8 @@ def about():
             .skill {
                 display: inline-block;
                 background: #334155;
-                padding: 10px 18px;
-                margin: 7px;
+                padding: 10px 16px;
+                margin: 6px;
                 border-radius: 20px;
             }
 
@@ -162,6 +225,22 @@ def about():
                 text-decoration: none;
                 border-radius: 10px;
                 font-weight: bold;
+            }
+
+            @media (max-width: 600px) {
+                nav a {
+                    font-size: 15px;
+                    margin: 0 6px;
+                }
+
+                .about {
+                    margin: 30px 15px;
+                    padding: 30px 18px;
+                }
+
+                p {
+                    font-size: 16px;
+                }
             }
         </style>
     </head>
@@ -200,7 +279,9 @@ def about():
                 <span class="skill">🎮 Game Development</span>
             </div>
 
-            <a class="home" href="/">← Back to Home</a>
+            <a class="home" href="/">
+                ← Back to Home
+            </a>
 
         </div>
 
@@ -209,20 +290,211 @@ def about():
     """
 
 
-@app.route("/contact")
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
+
+    if request.method == "POST":
+
+        name = request.form.get("name")
+
+        return f"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Message Sent</title>
+            <meta name="viewport"
+                  content="width=device-width, initial-scale=1.0">
+        </head>
+
+        <body style="
+            margin:0;
+            font-family:Arial;
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:80px 20px;
+        ">
+
+            <h1>Message Sent! ✅</h1>
+
+            <p>Thank you, {name}!</p>
+            <p>Your message has been received.</p>
+
+            <a href="/" style="color:white;">
+                ← Back to Home
+            </a>
+
+        </body>
+        </html>
+        """
+
     return """
+    <!DOCTYPE html>
     <html>
     <head>
         <title>Contact - Ujjwal</title>
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #111827;
+                color: white;
+            }
+
+            nav {
+                background: #1f2937;
+                padding: 18px 10px;
+                text-align: center;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+            .contact {
+                max-width: 500px;
+                margin: 50px auto;
+                padding: 30px 20px;
+                background: #1e293b;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                padding: 14px;
+                margin: 8px 0;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+            textarea {
+                height: 130px;
+                resize: none;
+            }
+
+            button {
+                width: 100%;
+                padding: 14px;
+                margin-top: 10px;
+                border: none;
+                border-radius: 10px;
+                background: white;
+                color: #111827;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .social {
+                margin-top: 25px;
+            }
+
+            .social a {
+                display: block;
+                margin: 10px 0;
+                padding: 13px;
+                background: #334155;
+                color: white;
+                text-decoration: none;
+                border-radius: 10px;
+                font-weight: bold;
+            }
+
+            .home {
+                display: inline-block;
+                margin-top: 20px;
+                color: white;
+            }
+
+            @media (max-width: 600px) {
+
+                .contact {
+                    margin: 30px 15px;
+                }
+
+                h1 {
+                    font-size: 32px;
+                }
+            }
+        </style>
     </head>
 
-    <body style="text-align:center; font-family:Arial; background:#111827; color:white; padding-top:100px;">
+    <body>
 
-        <h1>Contact</h1>
-        <p>Welcome to my contact page.</p>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
 
-        <a href="/" style="color:white;">Go Home</a>
+        <div class="contact">
+
+            <h1>Contact Me 📩</h1>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message 🚀
+                </button>
+
+            </form>
+
+            <div class="social">
+
+                <a href="mailto:ujjwal915598@gmail.com">
+                    📧 Email Me
+                </a>
+
+                <a
+                    href="https://www.instagram.com/its__ujjwal__royalzzz__457/"
+                    target="_blank"
+                >
+                    📸 Instagram
+                </a>
+
+            </div>
+
+            <a class="home" href="/">
+                ← Back to Home
+            </a>
+
+        </div>
 
     </body>
     </html>
