@@ -42,7 +42,7 @@ def home():
             }
 
             .profile-card {
-                max-width: 420px;
+                max-width: 850px;
                 margin: 30px auto;
                 padding: 30px 20px;
                 background: #1e293b;
@@ -88,7 +88,65 @@ def home():
                 font-weight: bold;
             }
 
-            @media (max-width: 600px) {
+            .projects {
+                margin-top: 45px;
+            }
+
+            .projects-title {
+                font-size: 30px;
+                margin-bottom: 25px;
+            }
+
+            .project-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+
+            .project-card {
+                background: #334155;
+                padding: 22px;
+                border-radius: 18px;
+                text-align: left;
+                transition: 0.3s;
+                border: 1px solid #475569;
+            }
+
+            .project-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+                background: #3f4d63;
+            }
+
+            .project-card h3 {
+                margin-top: 0;
+                font-size: 20px;
+            }
+
+            .project-card p {
+                color: #d1d5db;
+                line-height: 1.5;
+                min-height: 70px;
+            }
+
+            .project-button {
+                display: inline-block;
+                margin-top: 10px;
+                padding: 10px 16px;
+                background: white;
+                color: #111827;
+                text-decoration: none;
+                border-radius: 8px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .project-button:hover {
+                background: #e5e7eb;
+            }
+
+            @media (max-width: 700px) {
+
                 nav a {
                     font-size: 15px;
                     margin: 0 6px;
@@ -100,6 +158,14 @@ def home():
 
                 .profile-card {
                     padding: 25px 15px;
+                }
+
+                .project-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .projects-title {
+                    font-size: 26px;
                 }
             }
         </style>
@@ -136,6 +202,66 @@ def home():
                     Know More
                 </a>
 
+
+                <div class="projects">
+
+                    <h2 class="projects-title">
+                        My Projects 💻
+                    </h2>
+
+                    <div class="project-grid">
+
+                        <div class="project-card">
+
+                            <h3>🐍 Python Calculator</h3>
+
+                            <p>
+                                A simple calculator project made
+                                while learning Python programming.
+                            </p>
+
+                            <a class="project-button" href="#">
+                                View Project →
+                            </a>
+
+                        </div>
+
+
+                        <div class="project-card">
+
+                            <h3>🎮 Python Game</h3>
+
+                            <p>
+                                A basic game created using Python
+                                while learning game development.
+                            </p>
+
+                            <a class="project-button" href="#">
+                                View Project →
+                            </a>
+
+                        </div>
+
+
+                        <div class="project-card">
+
+                            <h3>🌐 My Website</h3>
+
+                            <p>
+                                My personal website built using
+                                Python, Flask, HTML and CSS.
+                            </p>
+
+                            <a class="project-button" href="#">
+                                View Project →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
@@ -155,6 +281,7 @@ def about():
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <style>
+
             * {
                 box-sizing: border-box;
             }
@@ -228,6 +355,7 @@ def about():
             }
 
             @media (max-width: 600px) {
+
                 nav a {
                     font-size: 15px;
                     margin: 0 6px;
@@ -241,7 +369,9 @@ def about():
                 p {
                     font-size: 16px;
                 }
+
             }
+
         </style>
     </head>
 
@@ -273,10 +403,12 @@ def about():
             </p>
 
             <div class="skills">
+
                 <span class="skill">🐍 Python</span>
                 <span class="skill">🌐 Web Development</span>
                 <span class="skill">💻 Coding</span>
                 <span class="skill">🎮 Game Development</span>
+
             </div>
 
             <a class="home" href="/">
@@ -300,8 +432,10 @@ def contact():
         return f"""
         <!DOCTYPE html>
         <html>
+
         <head>
             <title>Message Sent</title>
+
             <meta name="viewport"
                   content="width=device-width, initial-scale=1.0">
         </head>
@@ -318,6 +452,7 @@ def contact():
             <h1>Message Sent! ✅</h1>
 
             <p>Thank you, {name}!</p>
+
             <p>Your message has been received.</p>
 
             <a href="/" style="color:white;">
@@ -325,19 +460,23 @@ def contact():
             </a>
 
         </body>
+
         </html>
         """
 
     return """
     <!DOCTYPE html>
     <html>
+
     <head>
+
         <title>Contact - Ujjwal</title>
 
         <meta name="viewport"
               content="width=device-width, initial-scale=1.0">
 
         <style>
+
             * {
                 box-sizing: border-box;
             }
@@ -375,12 +514,14 @@ def contact():
 
             input,
             textarea {
+
                 width: 100%;
                 padding: 14px;
                 margin: 8px 0;
                 border: none;
                 border-radius: 10px;
                 font-size: 16px;
+
             }
 
             textarea {
@@ -389,6 +530,7 @@ def contact():
             }
 
             button {
+
                 width: 100%;
                 padding: 14px;
                 margin-top: 10px;
@@ -399,6 +541,7 @@ def contact():
                 font-size: 16px;
                 font-weight: bold;
                 cursor: pointer;
+
             }
 
             .social {
@@ -406,6 +549,7 @@ def contact():
             }
 
             .social a {
+
                 display: block;
                 margin: 12px 0;
                 padding: 15px;
@@ -416,20 +560,25 @@ def contact():
                 font-weight: bold;
                 font-size: 17px;
                 transition: 0.3s;
+
             }
 
             .social a:hover {
+
                 transform: translateY(-3px);
                 background: #475569;
+
             }
 
             .social a.instagram {
+
                 background: linear-gradient(
                     45deg,
                     #f58529,
                     #dd2a7b,
                     #8134af
                 );
+
             }
 
             .social a.email {
@@ -437,9 +586,11 @@ def contact():
             }
 
             .home {
+
                 display: inline-block;
                 margin-top: 20px;
                 color: white;
+
             }
 
             @media (max-width: 600px) {
@@ -451,21 +602,28 @@ def contact():
                 h1 {
                     font-size: 32px;
                 }
+
             }
+
         </style>
+
     </head>
 
     <body>
 
         <nav>
+
             <a href="/">Home</a>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
+
         </nav>
+
 
         <div class="contact">
 
             <h1>Contact Me 📩</h1>
+
 
             <form method="POST">
 
@@ -495,6 +653,7 @@ def contact():
 
             </form>
 
+
             <div class="social">
 
                 <a
@@ -513,6 +672,7 @@ def contact():
                 </a>
 
             </div>
+
 
             <a class="home" href="/">
                 ← Back to Home
