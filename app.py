@@ -406,22 +406,36 @@ def contact():
             }
 
             .social a {
-    display: block;
-    margin: 12px 0;
-    padding: 15px;
-    background: #334155;
-    color: white;
-    text-decoration: none;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 17px;
-    transition: 0.3s;
-}
+                display: block;
+                margin: 12px 0;
+                padding: 15px;
+                background: #334155;
+                color: white;
+                text-decoration: none;
+                border-radius: 12px;
+                font-weight: bold;
+                font-size: 17px;
+                transition: 0.3s;
+            }
 
-.social a:hover {
-    transform: translateY(-3px);
-    background: #475569;
-}
+            .social a:hover {
+                transform: translateY(-3px);
+                background: #475569;
+            }
+
+            .social a.instagram {
+                background: linear-gradient(
+                    45deg,
+                    #f58529,
+                    #dd2a7b,
+                    #8134af
+                );
+            }
+
+            .social a.email {
+                background: #2563eb;
+            }
+
             .home {
                 display: inline-block;
                 margin-top: 20px;
@@ -483,11 +497,15 @@ def contact():
 
             <div class="social">
 
-                <a href="mailto:ujjwal915598@gmail.com">
+                <a
+                    class="email"
+                    href="mailto:ujjwal915598@gmail.com"
+                >
                     📧 Email Me
                 </a>
 
                 <a
+                    class="instagram"
                     href="https://www.instagram.com/its__ujjwal__royalzzz__457/"
                     target="_blank"
                 >
